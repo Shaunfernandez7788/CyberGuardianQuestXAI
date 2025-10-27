@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Python
 __pycache__/
 *.py[cod]
@@ -11,12 +12,17 @@ env/
 
 # Node
 logs/
+=======
+# Logs
+logs
+>>>>>>> 7922a3395423b97307c717ac7c8b1c80a181ef58
 *.log
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
+<<<<<<< HEAD
 node_modules/
 dist/
 dist-ssr/
@@ -38,17 +44,29 @@ AI-backend/phishing_tactics_model/*.pth
 AI-backend/phishing_tactics_model/optimizer.pt
 AI-backend/phishing_tactics_model/rng_state.pth
 AI-backend/phishing_tactics_model/scheduler.pt
+=======
+
+node_modules
+dist
+dist-ssr
+*.local
+>>>>>>> 7922a3395423b97307c717ac7c8b1c80a181ef58
 
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
+<<<<<<< HEAD
 .idea/
+=======
+.idea
+>>>>>>> 7922a3395423b97307c717ac7c8b1c80a181ef58
 .DS_Store
 *.suo
 *.ntvs*
 *.njsproj
 *.sln
 *.sw?
+<<<<<<< HEAD
 *.swp
 *.swo
 *~
@@ -66,3 +84,5 @@ coverage/
 *.tmp
 *.temp
 .cache/
+=======
+>>>>>>> 7922a3395423b97307c717ac7c8b1c80a181ef58

@@ -4,6 +4,7 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
+<<<<<<< HEAD
   "dev": "vite",
   "build": "vite build",
   "build:dev": "vite build --mode development",
@@ -13,6 +14,13 @@
   "start:llm": "cd AI-backend && D:/CyberGuardianQuestXAI/.venv/Scripts/python.exe phishing_api.py",
   "start:all": "concurrently \"npm run start:node\" \"npm run start:llm\"",
   "start": "npm run start:all"
+=======
+    "dev": "vite",
+    "build": "vite build",
+    "build:dev": "vite build --mode development",
+    "lint": "eslint .",
+    "preview": "vite preview"
+>>>>>>> 7922a3395423b97307c717ac7c8b1c80a181ef58
   },
   "dependencies": {
     "@hookform/resolvers": "^3.9.0",
@@ -47,7 +55,10 @@
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "cmdk": "^1.0.0",
+<<<<<<< HEAD
     "concurrently": "^9.2.1",
+=======
+>>>>>>> 7922a3395423b97307c717ac7c8b1c80a181ef58
     "date-fns": "^3.6.0",
     "embla-carousel-react": "^8.3.0",
     "input-otp": "^1.2.4",

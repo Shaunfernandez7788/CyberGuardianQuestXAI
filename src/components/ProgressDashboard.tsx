@@ -1,5 +1,9 @@
 import React from 'react';
+<<<<<<< HEAD
 import { Trophy, Target, Zap, TrendingUp, Award, Shield, Brain, Lock, AlertTriangle, User } from 'lucide-react';
+=======
+import { Trophy, Target, Zap, TrendingUp, Award, Shield, Brain, Lock, AlertTriangle } from 'lucide-react';
+>>>>>>> 7922a3395423b97307c717ac7c8b1c80a181ef58
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Progress } from '@/components/ui/progress';
 import { Badge } from '@/components/ui/badge';
@@ -21,7 +25,10 @@ interface Props {
     gamesPlayed: number;
     totalScore: number;
   };
+<<<<<<< HEAD
   playerName?: string;
+=======
+>>>>>>> 7922a3395423b97307c717ac7c8b1c80a181ef58
 }
 
 const moduleIcons: Record<string, React.ComponentType<any>> = {
@@ -43,8 +50,12 @@ export const ProgressDashboard: React.FC<Props> = ({
   userXP, 
   completedModules, 
   achievements,
+<<<<<<< HEAD
   gameStats,
   playerName
+=======
+  gameStats
+>>>>>>> 7922a3395423b97307c717ac7c8b1c80a181ef58
 }) => {
   const nextLevelXP = userLevel * 500;
   const currentLevelXP = userXP % 500;
@@ -87,6 +98,7 @@ const finalGameStats = gameStats || {
         </p>
       </div>
 
+<<<<<<< HEAD
       {/* Player Info Section */}
       {playerName && (
         <Card>
@@ -108,6 +120,8 @@ const finalGameStats = gameStats || {
         </Card>
       )}
 
+=======
+>>>>>>> 7922a3395423b97307c717ac7c8b1c80a181ef58
       {/* Level and XP Overview */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
         <Card className="text-center">

@@ -1,6 +1,9 @@
+<<<<<<< HEAD
 import React, { useState, useEffect } from 'react';
 import { PlayerNameInput } from '@/components/PlayerNameInput';
 import { GameService } from '@/services/gameService';
+=======
+>>>>>>> 7922a3395423b97307c717ac7c8b1c80a181ef58
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -8,6 +11,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
+<<<<<<< HEAD
 import AdminDashboard from "./pages/AdminDashboard";
 
 const queryClient = new QueryClient();
@@ -95,5 +99,25 @@ const App = () => {
     </QueryClientProvider>
   );
 };
+=======
+
+const queryClient = new QueryClient();
+
+const App = () => (
+  <QueryClientProvider client={queryClient}>
+    <TooltipProvider>
+      <Toaster />
+      <Sonner />
+      <BrowserRouter>
+        <Routes>
+          <Route path="/" element={<Index />} />
+          {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </BrowserRouter>
+    </TooltipProvider>
+  </QueryClientProvider>
+);
+>>>>>>> 7922a3395423b97307c717ac7c8b1c80a181ef58
 
 export default App;

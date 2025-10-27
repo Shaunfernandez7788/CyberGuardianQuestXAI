@@ -114,12 +114,20 @@ export const AIExplainer = () => {
         explanation: aiResponse,
         confidence: 93,
         reasoning: [
+<<<<<<< HEAD
           'Gemini AI response from backend',
+=======
+          'Kimi (OpenRouter) response from backend',
+>>>>>>> 7922a3395423b97307c717ac7c8b1c80a181ef58
           'Contextual understanding of cybersecurity terms',
           'Secure AI backend processing',
           'Cyber-relevant knowledge synthesis',
         ],
+<<<<<<< HEAD
         relatedConcepts: ['Cybersecurity', 'AI Reasoning', 'Gemini AI'],
+=======
+        relatedConcepts: ['Cybersecurity', 'AI Reasoning', 'Kimi AI'],
+>>>>>>> 7922a3395423b97307c717ac7c8b1c80a181ef58
         difficulty: 'intermediate',
       };
 

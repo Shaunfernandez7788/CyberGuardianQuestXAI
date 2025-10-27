@@ -3,12 +3,18 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Progress } from '@/components/ui/progress';
+<<<<<<< HEAD
 import { Shield, Zap, AlertTriangle, Trophy, Play, Pause, RotateCcw, Coins, Target, Flame, Timer } from 'lucide-react';
 import { useToast } from '@/hooks/use-toast';
 import { GameService } from '@/services/gameService';
 import { updatePlayerStats } from '@/services/playerService';
 
 // Interfaces
+=======
+import { Shield, Zap, AlertTriangle, Trophy, Play, Pause, RotateCcw, Coins, Target, Flame } from 'lucide-react';
+import { useToast } from '@/hooks/use-toast';
+
+>>>>>>> 7922a3395423b97307c717ac7c8b1c80a181ef58
 interface GameState {
   score: number;
   level: number;
@@ -27,6 +33,10 @@ interface GameState {
   comboMultiplier: number;
   lastKillTime: number;
 }
+<<<<<<< HEAD
+=======
+
+>>>>>>> 7922a3395423b97307c717ac7c8b1c80a181ef58
 interface Threat {
   id: string;
   type: 'virus' | 'phishing' | 'malware' | 'ddos' | 'ransomware' | 'trojan';
@@ -42,7 +52,11 @@ interface Threat {
   reward: number;
   stunned: number;
 }
+<<<<<<< HEAD
 // MODIFIED: Added createdAt to track tower lifespan
+=======
+
+>>>>>>> 7922a3395423b97307c717ac7c8b1c80a181ef58
 interface Defense {
   id: string;
   type: 'firewall' | 'antivirus' | 'encryption' | 'backup' | 'scanner' | 'honeypot';
@@ -57,8 +71,13 @@ interface Defense {
   level: number;
   kills: number;
   specialEffect?: string;
+<<<<<<< HEAD
   createdAt: number; // Timestamp for when the tower was created
 }
+=======
+}
+
+>>>>>>> 7922a3395423b97307c717ac7c8b1c80a181ef58
 interface PowerUp {
   id: string;
   type: 'shield' | 'speed' | 'damage' | 'health';
@@ -68,6 +87,10 @@ interface PowerUp {
   color: string;
   duration: number;
 }
+<<<<<<< HEAD
+=======
+
+>>>>>>> 7922a3395423b97307c717ac7c8b1c80a181ef58
 interface Particle {
   x: number;
   y: number;
@@ -81,6 +104,7 @@ interface Particle {
 const CANVAS_WIDTH = 1100;
 const CANVAS_HEIGHT = 500;
 const GAME_SPEED = 60; // FPS
+<<<<<<< HEAD
 const TOWER_LIFESPAN = 25000; // 25 seconds in milliseconds
 
 interface Props {
@@ -89,6 +113,25 @@ interface Props {
 }
 
 export const CyberDefenseGame: React.FC<Props> = ({ onGameComplete, playerName }) => {
+=======
+
+
+const persistStats = (score: number) => {
+  const prevHighScore = Number(localStorage.getItem("cyberGameHighScore") || 0);
+  const prevTotalGames = Number(localStorage.getItem("cyberGameTotalGames") || 0);
+  const prevTotalScore = Number(localStorage.getItem("cyberGameTotalScore") || 0);
+
+  localStorage.setItem("cyberGameHighScore", Math.max(prevHighScore, score).toString());
+  localStorage.setItem("cyberGameTotalGames", (prevTotalGames + 1).toString());
+  localStorage.setItem("cyberGameTotalScore", (prevTotalScore + score).toString());
+};
+
+interface Props {
+  onGameComplete?: (score: number, level: number, wave: number) => void;
+}
+
+export const CyberDefenseGame: React.FC<Props> = ({ onGameComplete }) => {
+>>>>>>> 7922a3395423b97307c717ac7c8b1c80a181ef58
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const gameLoopRef = useRef<number>();
   const lastTimeRef = useRef<number>(0);
@@ -110,6 +153,7 @@ export const CyberDefenseGame: React.FC<Props> = ({ onGameComplete, playerName }
     comboMultiplier: 1,
     lastKillTime: 0,
   });
+<<<<<<< HEAD
   
   const [highScore, setHighScore] = useState(0);
   const [gamesPlayed, setGamesPlayed] = useState(0);
@@ -132,6 +176,13 @@ export const CyberDefenseGame: React.FC<Props> = ({ onGameComplete, playerName }
     setHighScore(storedHighScore);
   }, []);
 
+=======
+  const [particles, setParticles] = useState<Particle[]>([]);
+  const [selectedDefense, setSelectedDefense] = useState<'firewall' | 'antivirus' | 'encryption' | 'backup' | 'scanner' | 'honeypot'>('firewall');
+  const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
+  const { toast } = useToast();
+
+>>>>>>> 7922a3395423b97307c717ac7c8b1c80a181ef58
   const threatTypes = {
     virus: { color: '#ff4444', size: 20, speed: 2, health: 30, damage: 15, reward: 25 },
     phishing: { color: '#ff8800', size: 25, speed: 1.5, health: 20, damage: 10, reward: 20 },
@@ -150,21 +201,32 @@ export const CyberDefenseGame: React.FC<Props> = ({ onGameComplete, playerName }
     honeypot: { color: '#9966ff', size: 28, range: 90, damage: 40, cooldown: 60, cost: 120, description: "Traps and slows enemies" },
   };
 
+<<<<<<< HEAD
   // MODIFIED: spawnThreat now accepts the current wave to increase speed
   const spawnThreat = useCallback((wave: number) => {
+=======
+  const spawnThreat = useCallback(() => {
+>>>>>>> 7922a3395423b97307c717ac7c8b1c80a181ef58
     const types = Object.keys(threatTypes) as (keyof typeof threatTypes)[];
     const type = types[Math.floor(Math.random() * types.length)];
     const config = threatTypes[type];
     
+<<<<<<< HEAD
     // NEW: Threat speed increases based on the wave number
     const speedMultiplier = 1 + (wave - 1) * 0.05; // 5% speed increase per wave
     
+=======
+>>>>>>> 7922a3395423b97307c717ac7c8b1c80a181ef58
     const threat: Threat = {
       id: Date.now().toString() + Math.random(),
       type,
       x: Math.random() * CANVAS_WIDTH,
       y: -config.size,
+<<<<<<< HEAD
       speed: (config.speed + Math.random() * 0.5) * speedMultiplier,
+=======
+      speed: config.speed + Math.random() * 0.5,
+>>>>>>> 7922a3395423b97307c717ac7c8b1c80a181ef58
       health: config.health,
       maxHealth: config.health,
       damage: config.damage,
@@ -178,15 +240,25 @@ export const CyberDefenseGame: React.FC<Props> = ({ onGameComplete, playerName }
     return threat;
   }, []);
 
+<<<<<<< HEAD
   // MODIFIED: spawnWave now passes the wave number to spawnThreat
   const spawnWave = useCallback((waveNumber: number) => {
     const threatCount = Math.min(3 + waveNumber * 2, 15);
+=======
+  const spawnWave = useCallback((waveNumber: number) => {
+    const threatCount = Math.min(3 + waveNumber * 2, 15);
+    const newThreats: Threat[] = [];
+>>>>>>> 7922a3395423b97307c717ac7c8b1c80a181ef58
     
     for (let i = 0; i < threatCount; i++) {
       setTimeout(() => {
         setGameState(prev => ({
           ...prev,
+<<<<<<< HEAD
           threats: [...prev.threats, spawnThreat(waveNumber)],
+=======
+          threats: [...prev.threats, spawnThreat()],
+>>>>>>> 7922a3395423b97307c717ac7c8b1c80a181ef58
         }));
       }, i * 500);
     }
@@ -197,8 +269,13 @@ export const CyberDefenseGame: React.FC<Props> = ({ onGameComplete, playerName }
       if (!prev.gameRunning || prev.gameOver) return prev;
 
       const newState = { ...prev };
+<<<<<<< HEAD
       const now = Date.now();
       
+=======
+      
+      // Update threats
+>>>>>>> 7922a3395423b97307c717ac7c8b1c80a181ef58
       newState.threats = prev.threats.map(threat => ({
         ...threat,
         y: threat.stunned > 0 ? threat.y : threat.y + threat.speed,
@@ -208,6 +285,7 @@ export const CyberDefenseGame: React.FC<Props> = ({ onGameComplete, playerName }
         if (threat.y > CANVAS_HEIGHT) {
           newState.health -= threat.damage;
           newState.accuracy = Math.max(0, newState.accuracy - 5);
+<<<<<<< HEAD
           if (newState.health <= 0) {
             newState.gameOver = true;
             newState.gameRunning = false;
@@ -254,11 +332,39 @@ export const CyberDefenseGame: React.FC<Props> = ({ onGameComplete, playerName }
             // Show game over toast in effect
             if (onGameComplete) onGameComplete(newState.score, newState.level, newState.wave);
           }
+=======
+          // --- Persist stats in localStorage when game ends ---
+if (newState.health <= 0) {
+  newState.gameOver = true;
+  newState.gameRunning = false;
+
+  // Load previous stats
+  const prevHighScore = Number(localStorage.getItem("cyberGameHighScore") || 0);
+  const prevTotalGames = Number(localStorage.getItem("cyberGameTotalGames") || 0);
+  const prevTotalScore = Number(localStorage.getItem("cyberGameTotalScore") || 0);
+
+  // Save updated stats
+  localStorage.setItem("cyberGameHighScore", Math.max(prevHighScore, newState.score).toString());
+  localStorage.setItem("cyberGameTotalGames", (prevTotalGames + 1).toString());
+  localStorage.setItem("cyberGameTotalScore", (prevTotalScore + newState.score).toString());
+
+  toast({
+    title: "System Breached! 💀",
+    description: `Final Score: ${newState.score} | Threats Killed: ${newState.threatsKilled}`,
+    variant: "destructive",
+  });
+  if (onGameComplete) {
+    onGameComplete(newState.score, newState.level, newState.wave);
+  }
+}
+
+>>>>>>> 7922a3395423b97307c717ac7c8b1c80a181ef58
           return false;
         }
         return threat.health > 0;
       });
 
+<<<<<<< HEAD
       // NEW: Filter out towers whose lifespan has expired
       newState.defenses = prev.defenses.filter(defense => {
           return now - defense.createdAt < TOWER_LIFESPAN;
@@ -274,10 +380,15 @@ export const CyberDefenseGame: React.FC<Props> = ({ onGameComplete, playerName }
       }
 
       newState.defenses = newState.defenses.map(defense => ({
+=======
+      // Update defenses
+      newState.defenses = prev.defenses.map(defense => ({
+>>>>>>> 7922a3395423b97307c717ac7c8b1c80a181ef58
         ...defense,
         cooldown: Math.max(0, defense.cooldown - 1),
       }));
 
+<<<<<<< HEAD
       newState.defenses.forEach(defense => {
         if (defense.cooldown === 0) {
           const nearbyThreats = newState.threats.filter(threat => Math.sqrt(Math.pow(threat.x - defense.x, 2) + Math.pow(threat.y - defense.y, 2)) <= defense.range);
@@ -290,41 +401,97 @@ export const CyberDefenseGame: React.FC<Props> = ({ onGameComplete, playerName }
               if (defense.type === 'honeypot') {
                 target.stunned = 30;
               } else if (defense.type === 'scanner' && nearbyThreats.length > 1) {
+=======
+      // Defense attacks
+      newState.defenses.forEach(defense => {
+        if (defense.cooldown === 0) {
+          const nearbyThreats = newState.threats.filter(threat => {
+            const distance = Math.sqrt(
+              Math.pow(threat.x - defense.x, 2) + Math.pow(threat.y - defense.y, 2)
+            );
+            return distance <= defense.range;
+          });
+
+          if (nearbyThreats.length > 0) {
+            nearbyThreats.forEach(target => {
+              const actualDamage = defense.damage;
+              target.health -= actualDamage;
+              
+              // Special effects
+              if (defense.type === 'honeypot') {
+                target.stunned = 30; // Slow effect
+              } else if (defense.type === 'scanner' && nearbyThreats.length > 1) {
+                // Area damage for scanner
+>>>>>>> 7922a3395423b97307c717ac7c8b1c80a181ef58
                 nearbyThreats.slice(1, 3).forEach(secondary => {
                   secondary.health -= Math.floor(actualDamage * 0.3);
                 });
               }
+<<<<<<< HEAD
 
               defense.cooldown = defense.maxCooldown;
 
               setParticles(p => [...p, {
                 x: defense.x, y: defense.y, vx: (target.x - defense.x) * 0.1, vy: (target.y - defense.y) * 0.1, life: 30, color: defense.color, size: 5,
+=======
+              
+              defense.cooldown = defense.maxCooldown;
+              
+              // Create particles for attack effect
+              setParticles(prev => [...prev, {
+                x: defense.x,
+                y: defense.y,
+                vx: (target.x - defense.x) * 0.1,
+                vy: (target.y - defense.y) * 0.1,
+                life: 30,
+                color: defense.color,
+                size: 5,
+>>>>>>> 7922a3395423b97307c717ac7c8b1c80a181ef58
               }]);
 
               if (target.health <= 0) {
                 const currentTime = Date.now();
                 const timeSinceLastKill = currentTime - newState.lastKillTime;
+<<<<<<< HEAD
+=======
+                
+                // Combo system
+>>>>>>> 7922a3395423b97307c717ac7c8b1c80a181ef58
                 if (timeSinceLastKill < 2000) {
                   newState.comboMultiplier = Math.min(5, newState.comboMultiplier + 0.5);
                 } else {
                   newState.comboMultiplier = 1;
                 }
+<<<<<<< HEAD
 
                 const baseReward = target.reward * newState.level;
                 const comboReward = Math.floor(baseReward * newState.comboMultiplier);
 
+=======
+                
+                const baseReward = target.reward * newState.level;
+                const comboReward = Math.floor(baseReward * newState.comboMultiplier);
+                
+>>>>>>> 7922a3395423b97307c717ac7c8b1c80a181ef58
                 newState.score += comboReward;
                 newState.money += target.reward;
                 newState.threatsKilled++;
                 newState.lastKillTime = currentTime;
                 newState.accuracy = Math.min(100, newState.accuracy + 1);
+<<<<<<< HEAD
                 defense.kills = (defense.kills || 0) + 1;
 
+=======
+                
+                // Level up defense
+                defense.kills = (defense.kills || 0) + 1;
+>>>>>>> 7922a3395423b97307c717ac7c8b1c80a181ef58
                 if (defense.kills % 10 === 0) {
                   defense.level = (defense.level || 1) + 1;
                   defense.damage += 5;
                   defense.range += 10;
                 }
+<<<<<<< HEAD
 
                 for (let i = 0; i < 12; i++) {
                   setParticles(p => [...p, {
@@ -335,11 +502,36 @@ export const CyberDefenseGame: React.FC<Props> = ({ onGameComplete, playerName }
                 // Show combo toast in effect
               }
               // --- END OF RESTORED LOGIC ---
+=======
+                
+                // Create explosion particles
+                for (let i = 0; i < 12; i++) {
+                  setParticles(prev => [...prev, {
+                    x: target.x,
+                    y: target.y,
+                    vx: (Math.random() - 0.5) * 6,
+                    vy: (Math.random() - 0.5) * 6,
+                    life: 25,
+                    color: newState.comboMultiplier > 1 ? '#ffaa00' : '#ffff00',
+                    size: newState.comboMultiplier > 1 ? 5 : 3,
+                  }]);
+                }
+                
+                // Combo notification
+                if (newState.comboMultiplier > 2) {
+                  toast({
+                    title: `${newState.comboMultiplier.toFixed(1)}x COMBO! 🔥`,
+                    description: `+${comboReward} points`,
+                  });
+                }
+              }
+>>>>>>> 7922a3395423b97307c717ac7c8b1c80a181ef58
             });
           }
         }
       });
 
+<<<<<<< HEAD
       if (newState.threats.length === 0 && newState.nextWaveIn <= 0) {
         newState.wave++;
         newState.nextWaveIn = 180;
@@ -353,6 +545,24 @@ export const CyberDefenseGame: React.FC<Props> = ({ onGameComplete, playerName }
               title: `Level ${newState.level}! 🎉`,
               description: `Wave ${newState.wave} completed!`,
             });
+=======
+      // Check for next wave
+      if (newState.threats.length === 0 && newState.nextWaveIn <= 0) {
+        newState.wave++;
+        newState.nextWaveIn = 180; // 3 seconds at 60 FPS
+        spawnWave(newState.wave);
+        
+        // Level up every 3 waves
+        if (newState.wave % 3 === 0) {
+          newState.level++;
+          newState.health = Math.min(newState.maxHealth, newState.health + 30);
+          newState.money += 50;
+          newState.maxHealth += 20;
+          toast({
+            title: `Level ${newState.level}! 🎉`,
+            description: `Wave ${newState.wave} completed! +50 money, health restored & increased!`,
+          });
+>>>>>>> 7922a3395423b97307c717ac7c8b1c80a181ef58
         }
       } else if (newState.nextWaveIn > 0) {
         newState.nextWaveIn--;
@@ -361,6 +571,7 @@ export const CyberDefenseGame: React.FC<Props> = ({ onGameComplete, playerName }
       return newState;
     });
 
+<<<<<<< HEAD
     setParticles(prev => prev.map(p => ({ ...p, x: p.x + p.vx, y: p.y + p.vy, life: p.life - 1 })).filter(p => p.life > 0));
 
   }, [spawnWave, toast, highScore, onGameComplete, sessionId, playerName]);
@@ -376,12 +587,32 @@ export const CyberDefenseGame: React.FC<Props> = ({ onGameComplete, playerName }
     
     if (gameState.gameRunning && !gameState.gameOver) {
         gameLoopRef.current = requestAnimationFrame(gameLoop);
+=======
+    // Update particles
+    setParticles(prev => prev.map(particle => ({
+      ...particle,
+      x: particle.x + particle.vx,
+      y: particle.y + particle.vy,
+      life: particle.life - 1,
+    })).filter(particle => particle.life > 0));
+
+  }, [spawnWave, toast]);
+
+  const gameLoop = useCallback((timestamp: number) => {
+    if (timestamp - lastTimeRef.current >= 1000 / GAME_SPEED) {
+      updateGame();
+      lastTimeRef.current = timestamp;
+    }
+    if (gameState.gameRunning && !gameState.gameOver) {
+      gameLoopRef.current = requestAnimationFrame(gameLoop);
+>>>>>>> 7922a3395423b97307c717ac7c8b1c80a181ef58
     }
   }, [updateGame, gameState.gameRunning, gameState.gameOver]);
 
   const draw = useCallback(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
+<<<<<<< HEAD
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
@@ -421,6 +652,89 @@ export const CyberDefenseGame: React.FC<Props> = ({ onGameComplete, playerName }
     });
 
     gameState.threats.forEach(threat => {
+=======
+
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    // Clear canvas
+    ctx.fillStyle = '#1a1a2e';
+    ctx.fillRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT);
+
+    // Draw grid
+    ctx.strokeStyle = '#333';
+    ctx.lineWidth = 1;
+    for (let i = 0; i < CANVAS_WIDTH; i += 50) {
+      ctx.beginPath();
+      ctx.moveTo(i, 0);
+      ctx.lineTo(i, CANVAS_HEIGHT);
+      ctx.stroke();
+    }
+    for (let i = 0; i < CANVAS_HEIGHT; i += 50) {
+      ctx.beginPath();
+      ctx.moveTo(0, i);
+      ctx.lineTo(CANVAS_WIDTH, i);
+      ctx.stroke();
+    }
+
+    // Draw defenses
+    gameState.defenses.forEach(defense => {
+      // Draw range circle
+      ctx.strokeStyle = defense.color + '40';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(defense.x, defense.y, defense.range, 0, 2 * Math.PI);
+      ctx.stroke();
+
+      // Draw defense with level indicator
+      ctx.fillStyle = defense.color;
+      ctx.fillRect(
+        defense.x - defense.size / 2,
+        defense.y - defense.size / 2,
+        defense.size,
+        defense.size
+      );
+
+      // Draw level indicator
+      if ((defense.level || 1) > 1) {
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 12px Arial';
+        ctx.textAlign = 'center';
+        ctx.fillText((defense.level || 1).toString(), defense.x, defense.y + 4);
+      }
+
+      // Draw defense type icon
+      ctx.fillStyle = '#000000';
+      ctx.font = '10px Arial';
+      ctx.textAlign = 'center';
+      const icon = defense.type === 'firewall' ? 'F' : defense.type === 'antivirus' ? 'A' : 
+                   defense.type === 'encryption' ? 'E' : defense.type === 'backup' ? 'B' :
+                   defense.type === 'scanner' ? 'S' : 'H';
+      ctx.fillText(icon, defense.x, defense.y - 5);
+
+      // Draw cooldown indicator
+      if (defense.cooldown > 0) {
+        ctx.fillStyle = '#ff0000';
+        ctx.fillRect(
+          defense.x - defense.size / 2,
+          defense.y - defense.size / 2 - 15,
+          (defense.size * defense.cooldown) / defense.maxCooldown,
+          4
+        );
+      }
+
+      // Draw kill count
+      if ((defense.kills || 0) > 0) {
+        ctx.fillStyle = '#ffff00';
+        ctx.font = '8px Arial';
+        ctx.fillText(`${defense.kills}`, defense.x + defense.size/2 - 8, defense.y - defense.size/2 + 12);
+      }
+    });
+
+    // Draw threats
+    gameState.threats.forEach(threat => {
+      // Draw stunned effect
+>>>>>>> 7922a3395423b97307c717ac7c8b1c80a181ef58
       if (threat.stunned > 0) {
         ctx.strokeStyle = '#ffff00';
         ctx.lineWidth = 3;
@@ -428,23 +742,48 @@ export const CyberDefenseGame: React.FC<Props> = ({ onGameComplete, playerName }
         ctx.arc(threat.x, threat.y, threat.size / 2 + 5, 0, 2 * Math.PI);
         ctx.stroke();
       }
+<<<<<<< HEAD
 
+=======
+      
+>>>>>>> 7922a3395423b97307c717ac7c8b1c80a181ef58
       ctx.fillStyle = threat.color;
       ctx.beginPath();
       ctx.arc(threat.x, threat.y, threat.size / 2, 0, 2 * Math.PI);
       ctx.fill();
+<<<<<<< HEAD
+=======
+
+      // Draw threat type indicator
+>>>>>>> 7922a3395423b97307c717ac7c8b1c80a181ef58
       ctx.fillStyle = '#ffffff';
       ctx.font = '10px Arial';
       ctx.textAlign = 'center';
       ctx.fillText(threat.type.charAt(0).toUpperCase(), threat.x, threat.y + 3);
 
+<<<<<<< HEAD
+=======
+      // Draw health bar
+>>>>>>> 7922a3395423b97307c717ac7c8b1c80a181ef58
       const healthPercentage = threat.health / threat.maxHealth;
       ctx.fillStyle = '#ff0000';
       ctx.fillRect(threat.x - threat.size / 2, threat.y - threat.size / 2 - 12, threat.size, 4);
       ctx.fillStyle = healthPercentage > 0.5 ? '#00ff00' : healthPercentage > 0.25 ? '#ffff00' : '#ff0000';
+<<<<<<< HEAD
       ctx.fillRect(threat.x - threat.size / 2, threat.y - threat.size / 2 - 12, threat.size * healthPercentage, 4);
     });
 
+=======
+      ctx.fillRect(
+        threat.x - threat.size / 2,
+        threat.y - threat.size / 2 - 12,
+        threat.size * healthPercentage,
+        4
+      );
+    });
+
+    // Draw particles
+>>>>>>> 7922a3395423b97307c717ac7c8b1c80a181ef58
     particles.forEach(particle => {
       ctx.fillStyle = particle.color;
       ctx.globalAlpha = particle.life / 30;
@@ -454,6 +793,10 @@ export const CyberDefenseGame: React.FC<Props> = ({ onGameComplete, playerName }
       ctx.globalAlpha = 1;
     });
 
+<<<<<<< HEAD
+=======
+    // Draw placement preview
+>>>>>>> 7922a3395423b97307c717ac7c8b1c80a181ef58
     if (gameState.gameRunning && !gameState.gameOver) {
       const config = defenseTypes[selectedDefense];
       ctx.strokeStyle = config.color + '80';
@@ -461,6 +804,7 @@ export const CyberDefenseGame: React.FC<Props> = ({ onGameComplete, playerName }
       ctx.beginPath();
       ctx.arc(mousePos.x, mousePos.y, config.range, 0, 2 * Math.PI);
       ctx.stroke();
+<<<<<<< HEAD
       ctx.fillStyle = config.color + '80';
       ctx.fillRect(mousePos.x - config.size / 2, mousePos.y - config.size / 2, config.size, config.size);
     }
@@ -468,22 +812,52 @@ export const CyberDefenseGame: React.FC<Props> = ({ onGameComplete, playerName }
     if (gameState.gameOver) {
       ctx.fillStyle = 'rgba(0, 0, 0, 0.8)';
       ctx.fillRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT);
+=======
+      
+      ctx.fillStyle = config.color + '80';
+      ctx.fillRect(
+        mousePos.x - config.size / 2,
+        mousePos.y - config.size / 2,
+        config.size,
+        config.size
+      );
+    }
+
+    // Draw game over screen
+    if (gameState.gameOver) {
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.8)';
+      ctx.fillRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT);
+      
+>>>>>>> 7922a3395423b97307c717ac7c8b1c80a181ef58
       ctx.fillStyle = '#ff0000';
       ctx.font = '48px Arial';
       ctx.textAlign = 'center';
       ctx.fillText('GAME OVER', CANVAS_WIDTH / 2, CANVAS_HEIGHT / 2 - 50);
+<<<<<<< HEAD
+=======
+      
+>>>>>>> 7922a3395423b97307c717ac7c8b1c80a181ef58
       ctx.fillStyle = '#ffffff';
       ctx.font = '24px Arial';
       ctx.fillText(`Final Score: ${gameState.score}`, CANVAS_WIDTH / 2, CANVAS_HEIGHT / 2);
       ctx.fillText(`Level: ${gameState.level}`, CANVAS_WIDTH / 2, CANVAS_HEIGHT / 2 + 30);
       ctx.fillText(`Wave: ${gameState.wave}`, CANVAS_WIDTH / 2, CANVAS_HEIGHT / 2 + 60);
     }
+<<<<<<< HEAD
 
   }, [gameState, particles, selectedDefense, mousePos, defenseTypes]);
+=======
+  }, [gameState, particles, selectedDefense, mousePos]);
+>>>>>>> 7922a3395423b97307c717ac7c8b1c80a181ef58
 
   useEffect(() => {
     const canvas = canvasRef.current;
     if (canvas) {
+<<<<<<< HEAD
+=======
+      // Set the internal size to match the display size
+      const rect = canvas.getBoundingClientRect();
+>>>>>>> 7922a3395423b97307c717ac7c8b1c80a181ef58
       canvas.width = CANVAS_WIDTH;
       canvas.height = CANVAS_HEIGHT;
     }
@@ -493,10 +867,13 @@ export const CyberDefenseGame: React.FC<Props> = ({ onGameComplete, playerName }
   useEffect(() => {
     if (gameState.gameRunning && !gameState.gameOver) {
       gameLoopRef.current = requestAnimationFrame(gameLoop);
+<<<<<<< HEAD
     } else {
       if (gameLoopRef.current) {
         cancelAnimationFrame(gameLoopRef.current);
       }
+=======
+>>>>>>> 7922a3395423b97307c717ac7c8b1c80a181ef58
     }
     return () => {
       if (gameLoopRef.current) {
@@ -505,6 +882,7 @@ export const CyberDefenseGame: React.FC<Props> = ({ onGameComplete, playerName }
     };
   }, [gameState.gameRunning, gameState.gameOver, gameLoop]);
 
+<<<<<<< HEAD
   const startGame = async () => {
     setHasStarted(true);
     
@@ -538,17 +916,26 @@ export const CyberDefenseGame: React.FC<Props> = ({ onGameComplete, playerName }
     
     setGameState(prev => ({
       ...prev,
+=======
+  const startGame = () => {
+    setGameState({
+>>>>>>> 7922a3395423b97307c717ac7c8b1c80a181ef58
       score: 0,
       level: 1,
       health: 100,
       maxHealth: 100,
       threats: [],
       defenses: [],
+<<<<<<< HEAD
+=======
+      powerUps: [],
+>>>>>>> 7922a3395423b97307c717ac7c8b1c80a181ef58
       gameRunning: true,
       gameOver: false,
       wave: 1,
       nextWaveIn: 60,
       money: 100,
+<<<<<<< HEAD
     }));
     setParticles([]);
     spawnWave(1);
@@ -556,10 +943,20 @@ export const CyberDefenseGame: React.FC<Props> = ({ onGameComplete, playerName }
 // Toast side effects
 useEffect(() => {
   if (gameState.gameRunning && !gameState.gameOver && hasStarted) {
+=======
+      threatsKilled: 0,
+      accuracy: 100,
+      comboMultiplier: 1,
+      lastKillTime: 0,
+    });
+    setParticles([]);
+    spawnWave(1);
+>>>>>>> 7922a3395423b97307c717ac7c8b1c80a181ef58
     toast({
       title: "System Defense Activated! 🚀",
       description: "Protect your network from cyber threats!",
     });
+<<<<<<< HEAD
   }
   // eslint-disable-next-line react-hooks/exhaustive-deps
 }, [hasStarted]);
@@ -594,11 +991,25 @@ useEffect(() => {
   };
 
   const togglePause = () => {
+=======
+  };
+
+  const pauseGame = () => {
+    if (gameState.gameRunning && !gameState.gameOver) {
+  persistStats(gameState.score);
+}
+>>>>>>> 7922a3395423b97307c717ac7c8b1c80a181ef58
     setGameState(prev => ({ ...prev, gameRunning: !prev.gameRunning }));
   };
 
   const resetGame = () => {
+<<<<<<< HEAD
     setHasStarted(false);
+=======
+    if (gameState.gameRunning && !gameState.gameOver) {
+  persistStats(gameState.score);
+}
+>>>>>>> 7922a3395423b97307c717ac7c8b1c80a181ef58
     setGameState({
       score: 0,
       level: 1,
@@ -618,24 +1029,48 @@ useEffect(() => {
       lastKillTime: 0,
     });
     setParticles([]);
+<<<<<<< HEAD
     setSessionId(null);
+=======
+>>>>>>> 7922a3395423b97307c717ac7c8b1c80a181ef58
   };
 
   const handleCanvasClick = (event: React.MouseEvent<HTMLCanvasElement>) => {
     if (!gameState.gameRunning || gameState.gameOver) return;
+<<<<<<< HEAD
     const rect = canvasRef.current?.getBoundingClientRect();
     if (!rect) return;
     const x = event.clientX - rect.left;
     const y = event.clientY - rect.top;
 
     const tooClose = gameState.defenses.some(d => Math.sqrt(Math.pow(d.x - x, 2) + Math.pow(d.y - y, 2)) < 50);
+=======
+
+    const rect = canvasRef.current?.getBoundingClientRect();
+    if (!rect) return;
+
+    const x = event.clientX - rect.left;
+    const y = event.clientY - rect.top;
+
+    // Check if position is valid (not too close to other defenses)
+    const tooClose = gameState.defenses.some(defense => {
+      const distance = Math.sqrt(Math.pow(defense.x - x, 2) + Math.pow(defense.y - y, 2));
+      return distance < 50;
+    });
+
+>>>>>>> 7922a3395423b97307c717ac7c8b1c80a181ef58
     const canAfford = gameState.money >= defenseTypes[selectedDefense].cost;
 
     if (!tooClose && canAfford) {
       const newDefense: Defense = {
         id: Date.now().toString(),
         type: selectedDefense,
+<<<<<<< HEAD
         x, y,
+=======
+        x,
+        y,
+>>>>>>> 7922a3395423b97307c717ac7c8b1c80a181ef58
         range: defenseTypes[selectedDefense].range,
         damage: defenseTypes[selectedDefense].damage,
         cooldown: 0,
@@ -644,24 +1079,53 @@ useEffect(() => {
         size: defenseTypes[selectedDefense].size,
         level: 1,
         kills: 0,
+<<<<<<< HEAD
         createdAt: Date.now(),
       };
+=======
+      };
+
+>>>>>>> 7922a3395423b97307c717ac7c8b1c80a181ef58
       setGameState(prev => ({
         ...prev,
         defenses: [...prev.defenses, newDefense],
         money: prev.money - defenseTypes[selectedDefense].cost,
       }));
+<<<<<<< HEAD
       toast({ title: `${selectedDefense.charAt(0).toUpperCase() + selectedDefense.slice(1)} Deployed! 🛡️` });
     } else if (!canAfford) {
       toast({ title: "Insufficient Funds 💰", variant: "destructive" });
     } else {
       toast({ title: "Invalid Position ❌", variant: "destructive" });
+=======
+      
+      toast({
+        title: `${selectedDefense.charAt(0).toUpperCase() + selectedDefense.slice(1)} Deployed! 🛡️`,
+        description: `Cost: ${defenseTypes[selectedDefense].cost} money`,
+      });
+    } else if (!canAfford) {
+      toast({
+        title: "Insufficient Funds 💰",
+        description: `Need ${defenseTypes[selectedDefense].cost} money`,
+        variant: "destructive",
+      });
+    } else {
+      toast({
+        title: "Invalid Position ❌",
+        description: "Too close to another defense",
+        variant: "destructive",
+      });
+>>>>>>> 7922a3395423b97307c717ac7c8b1c80a181ef58
     }
   };
 
   const handleMouseMove = (event: React.MouseEvent<HTMLCanvasElement>) => {
     const rect = canvasRef.current?.getBoundingClientRect();
     if (!rect) return;
+<<<<<<< HEAD
+=======
+
+>>>>>>> 7922a3395423b97307c717ac7c8b1c80a181ef58
     setMousePos({
       x: event.clientX - rect.left,
       y: event.clientY - rect.top,
@@ -676,6 +1140,7 @@ useEffect(() => {
             <Shield className="h-5 w-5 text-primary" />
             Cyber Defense Game
           </CardTitle>
+<<<<<<< HEAD
         </div>
         {gameState.defenses.length > 0 && (
             <div className="space-y-1 mt-2">
@@ -751,6 +1216,86 @@ useEffect(() => {
           </div>
         </div>
 
+=======
+          <div className="flex items-center gap-4">
+            <Badge variant="outline" className="bg-gradient-cyber text-black">
+              Score: {gameState.score}
+            </Badge>
+            <Badge variant="outline" className="bg-gradient-safe text-black">
+              Level: {gameState.level}
+            </Badge>
+            <Badge variant="outline" className="bg-gradient-threat text-black">
+              Wave: {gameState.wave}
+            </Badge>
+          </div>
+        </div>
+      </CardHeader>
+
+      <CardContent className="space-y-4">
+        {/* Game Stats */}
+        <div className="grid grid-cols-2 md:grid-cols-6 gap-4">
+          <div className="text-center">
+            <div className="text-2xl font-bold text-primary">{gameState.score}</div>
+            <div className="text-sm text-muted-foreground">Score</div>
+          </div>
+          <div className="text-center">
+            <div className="text-2xl font-bold text-green-500 flex items-center justify-center gap-1">
+              <Coins className="h-4 w-4" />
+              {gameState.money}
+            </div>
+            <div className="text-sm text-muted-foreground">Money</div>
+          </div>
+          <div className="text-center">
+            <div className="text-2xl font-bold text-red-500">{gameState.health}</div>
+            <div className="text-sm text-muted-foreground">Health</div>
+          </div>
+          <div className="text-center">
+            <div className="text-2xl font-bold text-blue-500">{gameState.level}</div>
+            <div className="text-sm text-muted-foreground">Level</div>
+          </div>
+          <div className="text-center">
+            <div className="text-2xl font-bold text-purple-500">{gameState.wave}</div>
+            <div className="text-sm text-muted-foreground">Wave</div>
+          </div>
+          <div className="text-center">
+            <div className="text-2xl font-bold text-yellow-500 flex items-center justify-center gap-1">
+              <Target className="h-4 w-4" />
+              {gameState.accuracy}%
+            </div>
+            <div className="text-sm text-muted-foreground">Accuracy</div>
+          </div>
+        </div>
+
+        {/* Additional Stats */}
+        <div className="grid grid-cols-3 gap-4">
+          <div className="text-center bg-muted/50 rounded-lg p-3">
+            <div className="text-lg font-bold text-orange-500">{gameState.threatsKilled}</div>
+            <div className="text-xs text-muted-foreground">Threats Eliminated</div>
+          </div>
+          <div className="text-center bg-muted/50 rounded-lg p-3">
+            <div className="text-lg font-bold text-red-500 flex items-center justify-center gap-1">
+              {gameState.comboMultiplier > 1 && <Flame className="h-4 w-4" />}
+              {gameState.comboMultiplier.toFixed(1)}x
+            </div>
+            <div className="text-xs text-muted-foreground">Combo Multiplier</div>
+          </div>
+          <div className="text-center bg-muted/50 rounded-lg p-3">
+            <div className="text-lg font-bold text-cyan-500">{gameState.defenses.length}</div>
+            <div className="text-xs text-muted-foreground">Active Defenses</div>
+          </div>
+        </div>
+
+        {/* Health Bar */}
+        <div className="space-y-2">
+          <div className="flex justify-between text-sm">
+            <span>System Health</span>
+            <span>{gameState.health}/{gameState.maxHealth}</span>
+          </div>
+          <Progress value={(gameState.health / gameState.maxHealth) * 100} className="h-2" />
+        </div>
+
+        {/* Defense Selection */}
+>>>>>>> 7922a3395423b97307c717ac7c8b1c80a181ef58
         <div className="space-y-2">
           <h4 className="font-medium text-sm">Select Defense Tool:</h4>
           <div className="grid grid-cols-2 md:grid-cols-3 gap-2">
@@ -780,7 +1325,12 @@ useEffect(() => {
             })}
           </div>
         </div>
+<<<<<<< HEAD
         
+=======
+
+        {/* Game Canvas */}
+>>>>>>> 7922a3395423b97307c717ac7c8b1c80a181ef58
         <div className="relative border border-border rounded-lg overflow-hidden">
           <canvas
             ref={canvasRef}
@@ -792,13 +1342,21 @@ useEffect(() => {
             style={{ maxWidth: '100%', height: 'auto' }}
           />
         </div>
+<<<<<<< HEAD
         
         <div className="flex items-center justify-center gap-4">
           {!hasStarted && !gameState.gameOver ? (
+=======
+
+        {/* Game Controls */}
+        <div className="flex items-center justify-center gap-4">
+          {!gameState.gameRunning && !gameState.gameOver && (
+>>>>>>> 7922a3395423b97307c717ac7c8b1c80a181ef58
             <Button onClick={startGame} className="bg-gradient-cyber hover:shadow-cyber">
               <Play className="h-4 w-4 mr-2" />
               Start Game
             </Button>
+<<<<<<< HEAD
           ) : (
             !gameState.gameOver && (
               <Button onClick={togglePause} variant="outline">
@@ -822,8 +1380,37 @@ useEffect(() => {
         <div className="text-center text-sm text-muted-foreground space-y-1">
           <p>🎮 Click to place defenses • 🛡️ Protect your network from cyber threats</p>
           <p>💡 Towers have a 25-second lifespan! Place them strategically.</p>
+=======
+          )}
+          
+          {gameState.gameRunning && (
+            <Button onClick={pauseGame} variant="outline">
+              <Pause className="h-4 w-4 mr-2" />
+              Pause
+            </Button>
+          )}
+          
+          <Button onClick={resetGame} variant="outline">
+            <RotateCcw className="h-4 w-4 mr-2" />
+            Reset
+          </Button>
+        </div>
+
+        {/* Game Info */}
+        <div className="text-center text-sm text-muted-foreground space-y-1">
+          <p>🎮 Click to place defenses • 🛡️ Protect your network from cyber threats</p>
+          <p>💡 Build combos for bonus points • 📈 Defenses level up with kills</p>
+          <p>🎯 Different threats have different speeds and rewards • 💰 Manage your budget wisely</p>
+          {gameState.gameRunning && gameState.nextWaveIn > 0 && (
+            <p className="text-yellow-500 font-medium">⏱️ Next wave in: {Math.ceil(gameState.nextWaveIn / 60)}s</p>
+          )}
+>>>>>>> 7922a3395423b97307c717ac7c8b1c80a181ef58
         </div>
       </CardContent>
     </Card>
   );
+<<<<<<< HEAD
 };
+=======
+};
+>>>>>>> 7922a3395423b97307c717ac7c8b1c80a181ef58

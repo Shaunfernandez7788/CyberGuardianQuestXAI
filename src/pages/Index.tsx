@@ -1,5 +1,9 @@
 import React, { useState, useEffect } from 'react';
+<<<<<<< HEAD
 import { Shield, Brain, Target, Trophy, Zap, Eye, Lock, AlertTriangle, BrainCircuit, Search, User, Edit } from 'lucide-react';
+=======
+import { Shield, Brain, Target, Trophy, Zap, Eye, Lock, AlertTriangle } from 'lucide-react';
+>>>>>>> 7922a3395423b97307c717ac7c8b1c80a181ef58
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
@@ -11,6 +15,7 @@ import { AIExplainer } from '@/components/AIExplainer';
 import { LearningModule } from '@/components/LearningModule';
 import { ProgressDashboard } from '@/components/ProgressDashboard';
 import { CyberDefenseGame } from '@/components/CyberDefenseGame';
+<<<<<<< HEAD
 import { WordPuzzleGame } from '@/components/WordGame';
 import { WordSearchGame } from '@/components/ScrambledWordGame';
 import { ArcadeScoreboard } from '@/components/ArcadeScoreboard';
@@ -21,6 +26,10 @@ interface IndexProps {
 }
 
 const Index: React.FC<IndexProps> = ({ playerName }) => {
+=======
+
+const Index = () => {
+>>>>>>> 7922a3395423b97307c717ac7c8b1c80a181ef58
   const [userLevel, setUserLevel] = useState(1);
   const [userXP, setUserXP] = useState(0);
   const [currentModule, setCurrentModule] = useState('phishing');
@@ -29,6 +38,7 @@ const Index: React.FC<IndexProps> = ({ playerName }) => {
   const { toast } = useToast();
 
   const safeNumber = (key: string) => {
+<<<<<<< HEAD
     const val = localStorage.getItem(key);
     return val && !isNaN(Number(val)) ? Number(val) : 0;
   };
@@ -38,6 +48,17 @@ const Index: React.FC<IndexProps> = ({ playerName }) => {
     gamesPlayed: safeNumber("cyberGameTotalGames"),
     totalScore: safeNumber("cyberGameTotalScore"),
   };
+=======
+  const val = localStorage.getItem(key);
+  return val && !isNaN(Number(val)) ? Number(val) : 0;
+};
+
+const finalGameStats = {
+  highScore: safeNumber("cyberGameHighScore"),
+  gamesPlayed: safeNumber("cyberGameTotalGames"),
+  totalScore: safeNumber("cyberGameTotalScore"),
+};
+>>>>>>> 7922a3395423b97307c717ac7c8b1c80a181ef58
 
   const modules = [
     {
@@ -97,9 +118,17 @@ const Index: React.FC<IndexProps> = ({ playerName }) => {
     };
     setGameStats(newStats);
     
+<<<<<<< HEAD
     const gameXP = Math.floor(score / 10) + (level * 50) + (wave * 25);
     setUserXP(prev => prev + gameXP);
     
+=======
+    // Award XP based on game performance
+    const gameXP = Math.floor(score / 10) + (level * 50) + (wave * 25);
+    setUserXP(prev => prev + gameXP);
+    
+    // Level up logic
+>>>>>>> 7922a3395423b97307c717ac7c8b1c80a181ef58
     const newLevel = Math.floor((userXP + gameXP) / 500) + 1;
     if (newLevel > userLevel) {
       setUserLevel(newLevel);
@@ -120,6 +149,10 @@ const Index: React.FC<IndexProps> = ({ playerName }) => {
       setCompletedModules([...completedModules, moduleId]);
       setUserXP(prev => prev + xpGained);
       
+<<<<<<< HEAD
+=======
+      // Level up logic
+>>>>>>> 7922a3395423b97307c717ac7c8b1c80a181ef58
       const newLevel = Math.floor((userXP + xpGained) / 500) + 1;
       if (newLevel > userLevel) {
         setUserLevel(newLevel);
@@ -136,12 +169,15 @@ const Index: React.FC<IndexProps> = ({ playerName }) => {
     }
   };
 
+<<<<<<< HEAD
   // Function to trigger the player name input modal
   const triggerPlayerNameInput = () => {
     // Dispatch custom event to open the modal in App.tsx
     window.dispatchEvent(new CustomEvent('openPlayerNameModal'));
   };
 
+=======
+>>>>>>> 7922a3395423b97307c717ac7c8b1c80a181ef58
   return (
     <div className="min-h-screen bg-gradient-bg">
       {/* Hero Section */}
@@ -199,7 +235,11 @@ const Index: React.FC<IndexProps> = ({ playerName }) => {
 
       {/* User Progress Header */}
       <div className="sticky top-0 z-50 bg-card/90 backdrop-blur-sm border-b border-border p-4">
+<<<<<<< HEAD
         <div className="container mx-auto flex items-center justify-between flex-wrap gap-4">
+=======
+        <div className="container mx-auto flex items-center justify-between">
+>>>>>>> 7922a3395423b97307c717ac7c8b1c80a181ef58
           <div className="flex items-center gap-4">
             <Badge variant="outline" className="bg-gradient-cyber text-black">
               Level {userLevel}
@@ -211,6 +251,7 @@ const Index: React.FC<IndexProps> = ({ playerName }) => {
             </div>
           </div>
           
+<<<<<<< HEAD
           <div className="flex items-center gap-4">
             <div className="flex items-center gap-2">
               <Zap className="h-4 w-4 text-cyber-orange" />
@@ -234,6 +275,11 @@ const Index: React.FC<IndexProps> = ({ playerName }) => {
                 <Edit className="h-3 w-3" />
               </Button>
             </div>
+=======
+          <div className="flex items-center gap-2">
+            <Zap className="h-4 w-4 text-cyber-orange" />
+            <span className="text-sm font-medium">{completedModules.length}/{modules.length} Modules</span>
+>>>>>>> 7922a3395423b97307c717ac7c8b1c80a181ef58
           </div>
         </div>
       </div>
@@ -247,7 +293,10 @@ const Index: React.FC<IndexProps> = ({ playerName }) => {
             completedModules={completedModules}
             achievements={achievements}
             gameStats={gameStats}
+<<<<<<< HEAD
             playerName={playerName}
+=======
+>>>>>>> 7922a3395423b97307c717ac7c8b1c80a181ef58
           />
         </div>
       </section>
@@ -302,6 +351,10 @@ const Index: React.FC<IndexProps> = ({ playerName }) => {
             ))}
           </div>
 
+<<<<<<< HEAD
+=======
+          {/* Active Learning Module */}
+>>>>>>> 7922a3395423b97307c717ac7c8b1c80a181ef58
           <LearningModule 
             module={modules.find(m => m.id === currentModule) || modules[0]}
             onComplete={handleModuleComplete}
@@ -329,6 +382,7 @@ const Index: React.FC<IndexProps> = ({ playerName }) => {
         </div>
       </section>
 
+<<<<<<< HEAD
       {/* Social Engineering Defense (Local LLM) Section */}
       <section className="py-20 px-4">
         <div className="container mx-auto">
@@ -336,6 +390,8 @@ const Index: React.FC<IndexProps> = ({ playerName }) => {
         </div>
       </section>
 
+=======
+>>>>>>> 7922a3395423b97307c717ac7c8b1c80a181ef58
       {/* 2D Game Section */}
       <section id="game" className="py-20 px-4">
         <div className="container mx-auto">
@@ -348,6 +404,7 @@ const Index: React.FC<IndexProps> = ({ playerName }) => {
             </p>
           </div>
 
+<<<<<<< HEAD
           <CyberDefenseGame onGameComplete={handleGameComplete} playerName={playerName} />
         </div>
       </section>
@@ -381,6 +438,9 @@ const Index: React.FC<IndexProps> = ({ playerName }) => {
           </div>
           
           <WordSearchGame />
+=======
+          <CyberDefenseGame onGameComplete={handleGameComplete} />
+>>>>>>> 7922a3395423b97307c717ac7c8b1c80a181ef58
         </div>
       </section>
 
@@ -425,6 +485,7 @@ const Index: React.FC<IndexProps> = ({ playerName }) => {
           </div>
         </div>
       </section>
+<<<<<<< HEAD
 
       {/* Arcade Scoreboard Section */}
       <section className="py-20 px-4 bg-card/50">
@@ -432,8 +493,14 @@ const Index: React.FC<IndexProps> = ({ playerName }) => {
           <ArcadeScoreboard />
         </div>
       </section>
+=======
+>>>>>>> 7922a3395423b97307c717ac7c8b1c80a181ef58
     </div>
   );
 };
 
+<<<<<<< HEAD
 export default Index;
+=======
+export default Index;
+>>>>>>> 7922a3395423b97307c717ac7c8b1c80a181ef58
